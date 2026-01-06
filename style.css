@@ -1,0 +1,222 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#ffe4f0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* PAGE */
+.page{
+  display:none;
+  width:380px;
+  min-height:540px;
+  background:#fff;
+  padding:30px 20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+/* FIRST PAGE */
+.page.active{
+  display:block;
+}
+
+/* TARGET PAGE */
+.page:target{
+  display:block;
+}
+
+/* TEXT */
+h2{
+  color:#d63384;
+  margin-bottom:15px;
+}
+.name{
+  font-family:'Pacifico',cursive;
+}
+.msg{
+  font-size:14px;
+  color:#555;
+  line-height:1.6;
+}
+
+/* BUTTON / LINK */
+a{
+  text-decoration:none;
+}
+.next{
+  display:inline-block;
+  margin-top:20px;
+  background:#ff85b3;
+  color:#fff;
+  padding:10px 22px;
+  border-radius:25px;
+}
+
+/* GIFT */
+.gift{
+  font-size:90px;
+  display:inline-block;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+.hint{
+  margin-top:10px;
+  color:#ff85b3;
+}
+
+/* PHOTOS */
+.photos{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:15px 0;
+}
+.photos.three{
+  grid-template-columns:repeat(3,1fr);
+}
+.photos img{
+  width:100%;
+  border-radius:15px;
+}
+
+/* VIDEO */
+video{
+  width:80%;
+  border-radius:0px;
+}
+
+
+/* 🎂 CAKE */
+.cake{
+  display:flex;
+  justify-content:center;
+  margin:30px 0;
+  cursor:pointer;
+}
+
+.cake-base{
+  width:160px;
+  height:90px;
+  background:#ffd1e6;
+  border-radius:0 0 20px 20px;
+  position:relative;
+  box-shadow:0 6px 0 #f5a9c5;
+}
+
+.cake-page{
+  padding-top:-10px;
+}
+
+/* 🕯️ CANDLES */
+.candles{
+  position:absolute;
+  top:-15px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:18px;
+}
+
+.candle{
+  width:14px;
+  height:45px;
+  background:#ff85b3;
+  border-radius:7px;
+  position:relative;
+}
+
+/* 🔥 FLAME */
+.flame{
+  position:absolute;
+  top:-16px;
+  left:50%;
+  transform:translateX(-50%);
+  width:16px;
+  height:16px;
+  background:orange;
+  border-radius:50%;
+  animation:flicker 1s infinite;
+}
+
+@keyframes flicker{
+  0%{transform:translateX(-50%) scale(1);}
+  50%{transform:translateX(-50%) scale(1.2);}
+  100%{transform:translateX(-50%) scale(1);}
+}
+
+/* 🎉 AFTER BLOW */
+#blow:checked + .cake .flame{
+  display:none;
+}
+
+/* 💌 WISH TEXT */
+.wish{
+  display:none;
+  color:#d63384;
+  margin-top:15px;
+  font-weight:600;
+}
+
+#blow:checked ~ .wish{
+  display:block;
+}
+
+/* NEXT BUTTON */
+.next{
+  display:inline-block;
+  margin-top:20px;
+  background:#ff85b3;
+  color:#fff;
+  padding:10px 22px;
+  border-radius:25px;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+#blow:checked ~ .next{
+  display:inline-block;
+}
+
+/* ✨ CONFETTI */
+.confetti span{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#ff85b3;
+  top:-10px;
+  opacity:0;
+}
+
+#blow:checked ~ .confetti span{
+  animation:confetti 1.2s ease-out forwards;
+}
+
+.confetti span:nth-child(odd){background:#ffd1e6;}
+.confetti span:nth-child(even){background:#ff85b3;}
+
+@keyframes confetti{
+  0%{
+    transform:translateY(0);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(300px) rotate(360deg);
+    opacity:0;
+  }
+}
